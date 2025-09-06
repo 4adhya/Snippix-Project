@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snippix</title>
+
+  <!-- Font Awesome for Bell Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Constantia', serif;
+      background-color: #000;
+    }
+
+    .top-strip {
+      width: 100%;
+      height: 40px;
+      background-color: #E8E59B;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .top-strip p {
+      margin: 0;
+      font-family: 'Book Antiqua', serif;
+      font-size: 16px;
+      color: #000;
+    }
+
+    .static-header {
+      width: 100%;
+      height: 70px;
+      background-color: #FEFAF0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      box-sizing: border-box;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-left img {
+      height: 50px;
+    }
+
+    .header-left span {
+      font-size: 30px;
+      color: #000;
+    }
+
+    .menu-container {
+      position: relative;
+    }
+
+    .menu {
+      font-size: 25px;
+      color: #000;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      cursor: pointer;
+      margin-right: 50px;
+    }
+
+    .bell-icon {
+      font-size: 22px;
+      color: #4b3d2b;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 70px;
+      right: 0;
+      background-color: #FEFAF0;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      display: none;
+      flex-direction: column;
+      padding: 10px;
+      border-radius: 6px;
+      z-index: 1000;
+    }
+
+    .dropdown-menu a {
+      text-decoration: none;
+      color: #000;
+      padding: 8px 12px;
+      font-family: 'Constantia', serif;
+      font-size: 18px;
+    }
+
+    .dropdown-menu a:hover {
+      background-color: #e8e5c9;
+      border-radius: 4px;
+    }
+
+    .hero-section {
+      width: 100%;
+      height: calc(100vh - 110px);
+      background-image: url('unnamed.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .welcome {
+      color: #FFFDC3;
+      font-size: 99px;
+      font-weight: normal;
+      margin: 80px 0 -20px 0;
+      letter-spacing: 1px;
+    }
+
+    .snippix {
+      color: #FFFDC3;
+      font-size: 222px;
+      font-weight: normal;
+      margin: 0;
+      line-height: 1;
+      letter-spacing: -2px;
+      margin-left: -20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Info Strip -->
+  <div class="top-strip">
+    <p>Discover unique travel stories and moments. Free your wanderlust spirit with Snippix 🌍✈️</p>
+  </div>
+
+  <!-- Header -->
+  <div class="static-header">
+    <div class="header-left">
+      <img src="logo.png" alt="Snippix Logo" />
+      <span>Snippix</span>
+    </div>
+    <div class="menu-container">
+      <div class="menu" onclick="toggleMenu()">
+        Menu <i class="fas fa-bell bell-icon"></i>
+      </div>
+      <div id="dropdown" class="dropdown-menu">
+        <a href="#">Sign In</a>
+        <a href="#">Sign Up</a>
+        <a href="#">Discover</a>
+        <a href="#">Snaps</a>
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section Only -->
+  <div class="hero-section">
+    <h1 class="welcome">Welcome to</h1>
+    <h1 class="snippix">Snippix</h1>
+  </div>
+
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    function toggleMenu() {
+      const menu = document.getElementById("dropdown");
+      menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+    }
+
+    window.addEventListener("click", function(e) {
+      if (!e.target.closest(".menu-container")) {
+        document.getElementById("dropdown").style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
